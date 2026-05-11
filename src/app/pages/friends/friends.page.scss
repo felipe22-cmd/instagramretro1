@@ -1,0 +1,274 @@
+// ── Toolbar ───────────────────────────────────────────────────────
+.friends-toolbar {
+  --background: #ffffff;
+  --border-color: transparent;
+  --padding-bottom: 0;
+}
+
+.search-toolbar {
+  --background: #ffffff;
+  --border-color: #efefef;
+  --padding-top: 0;
+  --padding-bottom: 4px;
+}
+
+.friends-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: #0a0a0a;
+  letter-spacing: -0.3px;
+}
+
+// ── Searchbar personalizado ────────────────────────────────────────
+.custom-searchbar {
+  --background: #f0f0f0;
+  --border-radius: 12px;
+  --box-shadow: none;
+  --placeholder-color: #999;
+  --color: #0a0a0a;
+  --icon-color: #999;
+  --clear-button-color: #999;
+  padding: 0 12px 8px;
+  font-size: 14px;
+}
+
+// ── Content ────────────────────────────────────────────────────────
+.friends-content {
+  --background: #fafafa;
+}
+
+// ── Lista ──────────────────────────────────────────────────────────
+.friends-list {
+  background: transparent;
+  padding: 8px 0;
+}
+
+.friend-item {
+  display: flex;
+  align-items: center;
+  padding: 10px 16px;
+  gap: 12px;
+  background: #ffffff;
+  margin: 4px 12px;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+
+  &:active {
+    background: #f5f5f5;
+    transform: scale(0.99);
+  }
+}
+
+// ── Avatar ─────────────────────────────────────────────────────────
+.avatar-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.avatar-ring {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(
+    45deg,
+    #f09433 0%,
+    #e6683c 25%,
+    #dc2743 50%,
+    #cc2366 75%,
+    #bc1888 100%
+  );
+  padding: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.friend-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #fff;
+  display: block;
+}
+
+.online-dot {
+  position: absolute;
+  bottom: 1px;
+  right: 1px;
+  width: 12px;
+  height: 12px;
+  background: #4ade80;
+  border-radius: 50%;
+  border: 2px solid #fff;
+}
+
+// ── Info ───────────────────────────────────────────────────────────
+.friend-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.friend-top-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.friend-username {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0a0a0a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.post-badge {
+  font-size: 11px;
+  font-weight: 600;
+  color: #fff;
+  background: #0095f6;
+  border-radius: 20px;
+  padding: 2px 7px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.post-label {
+  font-weight: 400;
+}
+
+.friend-realname {
+  font-size: 12px;
+  color: #8e8e8e;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+// ── Botón chat ─────────────────────────────────────────────────────
+.chat-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid #dbdbdb;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.15s, border-color 0.15s;
+
+  ion-icon {
+    font-size: 20px;
+    color: #0095f6;
+  }
+
+  &:active {
+    background: #e8f4ff;
+    border-color: #0095f6;
+  }
+}
+
+// ── Skeleton ───────────────────────────────────────────────────────
+.skeleton-list {
+  padding: 8px 0;
+}
+
+.skeleton-item {
+  display: flex;
+  align-items: center;
+  padding: 10px 16px;
+  gap: 12px;
+  background: #fff;
+  margin: 4px 12px;
+  border-radius: 16px;
+}
+
+.skeleton-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.skeleton-text-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.skeleton-name {
+  height: 14px;
+  width: 60%;
+  border-radius: 6px;
+}
+
+.skeleton-sub {
+  height: 11px;
+  width: 40%;
+  border-radius: 6px;
+}
+
+.skeleton-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+// ── Estado vacío ───────────────────────────────────────────────────
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 60vh;
+  text-align: center;
+  padding: 24px;
+}
+
+.empty-icon-wrap {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: #f0f0f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+
+  ion-icon {
+    font-size: 40px;
+    color: #c7c7c7;
+  }
+}
+
+.empty-state h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #0a0a0a;
+  margin: 0 0 8px;
+}
+
+.empty-state p {
+  font-size: 14px;
+  color: #8e8e8e;
+  margin: 0;
+}
+
+// ── Contador total ─────────────────────────────────────────────────
+.total-count {
+  text-align: center;
+  font-size: 12px;
+  color: #c7c7c7;
+  padding: 16px 0 32px;
+}

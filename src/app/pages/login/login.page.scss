@@ -1,0 +1,94 @@
+.auth-content {
+  --background: #fafafa;
+}
+.auth-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+.ig-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 32px;
+  svg { width: 60px; height: 60px; }
+  span {
+    font-family: 'Billabong', cursive, sans-serif;
+    font-size: 42px;
+    font-weight: 400;
+    color: #262626;
+    margin-top: 8px;
+    letter-spacing: -1px;
+  }
+}
+.auth-form {
+  width: 100%;
+  max-width: 360px;
+  background: #fff;
+  border: 1px solid #dbdbdb;
+  border-radius: 1px;
+  padding: 24px 40px 16px;
+}
+.ig-input {
+  width: 100%;
+  background: #fafafa;
+  border: 1px solid #dbdbdb;
+  border-radius: 3px;
+  padding: 9px 8px 7px;
+  font-size: 14px;
+  margin-bottom: 6px;
+  box-sizing: border-box;
+  outline: none;
+  &:focus { border-color: #a8a8a8; }
+}
+.ig-btn {
+  width: 100%;
+  background: #0095f6;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 8px;
+  cursor: pointer;
+  opacity: 1;
+  &:disabled { opacity: 0.6; cursor: default; }
+  &:hover:not(:disabled) { background: #1877f2; }
+}
+.ig-btn-ghost {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: #262626;
+  font-size: 14px;
+  padding: 8px;
+  cursor: pointer;
+  strong { color: #0095f6; }
+}
+.divider {
+  display: flex;
+  align-items: center;
+  margin: 16px 0 8px;
+  &::before, &::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #dbdbdb;
+  }
+  span {
+    padding: 0 16px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #8e8e8e;
+  }
+}
+.error-msg {
+  color: #ed4956;
+  font-size: 13px;
+  text-align: center;
+  margin: 4px 0;
+}

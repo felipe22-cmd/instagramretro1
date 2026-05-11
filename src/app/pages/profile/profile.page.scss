@@ -1,0 +1,56 @@
+.profile-header-container { padding: 15px; }
+
+.profile-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+
+.avatar-wrapper img {
+  width: 85px; height: 85px;
+  border-radius: 50%;
+  border: 1px solid #dbdbdb;
+  object-fit: cover;
+}
+
+.stats-container {
+  display: flex;
+  flex: 1;
+  justify-content: space-around;
+  text-align: center;
+}
+
+.stat-num { display: block; font-size: 18px; font-weight: 600; }
+.stat-label { font-size: 13px; color: #262626; }
+
+.profile-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 15px;
+  
+  button {
+    flex: 1;
+    padding: 8px;
+    border-radius: 8px;
+    font-weight: 600;
+    border: none;
+  }
+}
+
+.btn-follow { background: #0095f6; color: white; }
+.btn-follow.is-following { background: #efefef; color: black; }
+.btn-message { background: #efefef; color: black; }
+
+.instagram-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  margin-top: 20px;
+}
+
+.grid-photo img {
+  width: 100%;
+  aspect-ratio: 1/1;
+  object-fit: cover;
+}

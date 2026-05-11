@@ -1,0 +1,35 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/feed" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title>Publicación</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div *ngIf="!post" class="ion-text-center ion-padding">
+    <ion-spinner name="crescent"></ion-spinner>
+  </div>
+
+  <article *ngIf="post" class="post-container">
+    <div class="post-header">
+      <ion-icon name="person-circle-outline" style="font-size: 32px;"></ion-icon>
+      <strong>{{ post.user?.name }}</strong>
+    </div>
+
+    <img [src]="getImageUrl(post.image)" class="main-image" />
+
+    <div class="post-actions">
+      <ion-icon name="heart" [style.color]="post.liked ? 'red' : 'black'"></ion-icon>
+      <ion-icon name="chatbubble-outline"></ion-icon>
+      <ion-icon name="share-outline"></ion-icon>
+    </div>
+
+    <div class="post-info">
+      <strong>{{ post.likes_count || 0 }} Me gusta</strong>
+      <p><strong>{{ post.user?.name }}</strong> {{ post.description || post.caption }}</p>
+      <small class="date">{{ post.created_at | date:'mediumDate' }}</small>
+    </div>
+  </article>
+</ion-content>

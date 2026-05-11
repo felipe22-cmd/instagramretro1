@@ -1,0 +1,92 @@
+<ion-header>
+  <ion-toolbar class="ig-toolbar">
+    <ion-title class="ig-title">
+      <svg viewBox="0 0 24 24" width="28" height="28" style="vertical-align:middle;margin-right:6px">
+        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" fill="#262626"/>
+      </svg>
+      Mini Instagram
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="goToFriends()">
+        <ion-icon name="people-outline" style="font-size:24px;color:#262626"></ion-icon>
+      </ion-button>
+      <ion-button (click)="goToChat()">
+        <ion-icon name="paper-plane-outline" style="font-size:24px;color:#262626"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="feed-content">
+  <ion-refresher slot="fixed" (ionRefresh)="refresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <div class="stories-bar" *ngIf="friends && friends.length > 0">
+    <div class="story-item" *ngFor="let f of friends" (click)="goToProfile(f.id)">
+      <div class="story-ring">
+        <img [src]="getAvatarUrl(f.profile?.avatar)" 
+             (error)="$any($event.target).src = 'assets/icon/favicon.png'"
+             class="story-avatar" />
+      </div>
+      <small>{{ f.profile?.username || 'Usuario' | slice:0:9 }}</small>
+    </div>
+  </div>
+
+  <div class="divider-line"></div>
+
+  <div class="post-card" *ngFor="let post of posts">
+
+    <div class="post-header" (click)="goToProfile(post.user?.id)">
+      <img [src]="getAvatarUrl(post.user?.profile?.avatar)" 
+           (error)="$any($event.target).src = 'assets/icon/favicon.png'"
+           class="post-avatar" />
+      <div class="post-user-info">
+        <strong>{{ post.user?.profile?.username || post.user?.name || 'Usuario' }}</strong>
+      </div>
+      <ion-icon name="ellipsis-horizontal" class="post-more"></ion-icon>
+    </div>
+
+    <img [src]="getImageUrl(post.image)" 
+         (error)="$any($event.target).src = 'assets/icon/favicon.png'"
+         class="post-image"
+         (dblclick)="quickLike(post)" />
+
+    <div class="post-actions">
+      <div class="actions-left">
+        <button class="action-btn" (click)="toggleLike(post)">
+          <ion-icon [name]="post.liked ? 'heart' : 'heart-outline'"
+                    [style.color]="post.liked ? '#ed4956' : '#262626'">
+          </ion-icon>
+        </button>
+        <button class="action-btn" (click)="goToPost(post.id)">
+          <ion-icon name="chatbubble-outline" style="color:#262626"></ion-icon>
+        </button>
+      </div>
+      <button class="action-btn">
+        <ion-icon name="bookmark-outline" style="color:#262626"></ion-icon>
+      </button>
+    </div>
+
+    <div class="post-likes" *ngIf="post.likes_count >= 0">
+      <strong>{{ post.likes_count || 0 }} Me gusta</strong>
+    </div>
+
+    <div class="post-caption">
+      <strong>{{ post.user?.profile?.username || post.user?.name }}</strong> 
+      {{ post.description || post.caption || 'Sin descripción' }}
+    </div>
+
+    <div class="post-time">{{ post.created_at | date:'dd MMM yyyy' }}</div>
+
+  </div>
+
+  <div class="ion-text-center ion-padding" *ngIf="posts && posts.length === 0">
+    <ion-icon name="images-outline" style="font-size: 64px; color: #ccc;"></ion-icon>
+    <p style="color: #999;">No hay publicaciones para mostrar todavía.</p>
+  </div>
+
+  <ion-infinite-scroll (ionInfinite)="loadMore($event)">
+    <ion-infinite-scroll-content></ion-infinite-scroll-content>
+  </ion-infinite-scroll>
+</ion-content>

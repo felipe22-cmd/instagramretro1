@@ -1,0 +1,32 @@
+.ig-toolbar { --background: #fff; --border-color: #dbdbdb; }
+.ig-title-sm { font-size: 15px; font-weight: 700; color: #262626; }
+.chat-header-user { display: flex; align-items: center; gap: 8px; }
+.chat-header-avatar { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
+.chat-content { --background: #fff; }
+.messages-wrap { padding: 12px 8px 20px; }
+.msg-row {
+  display: flex; align-items: flex-end; margin-bottom: 8px;
+  &.msg-mine { justify-content: flex-end; }
+  &.msg-theirs { justify-content: flex-start; }
+}
+.msg-avatar { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; margin-right: 6px; }
+.bubble {
+  max-width: 70%; background: #efefef; border-radius: 22px;
+  padding: 8px 14px; position: relative;
+  p { margin: 0; font-size: 14px; color: #262626; }
+  small { font-size: 10px; color: #8e8e8e; display: block; margin-top: 2px; text-align: right; }
+  &.bubble-mine { background: #0095f6; p { color: #fff; } small { color: rgba(255,255,255,0.7); } }
+}
+.chat-footer { --background: #fff; border-top: 1px solid #dbdbdb; }
+.input-bar { display: flex; align-items: center; padding: 8px 12px; gap: 8px; }
+.input-wrap { flex: 1; }
+.msg-input {
+  width: 100%; border: 1px solid #dbdbdb; border-radius: 22px;
+  padding: 8px 16px; font-size: 14px; outline: none; box-sizing: border-box;
+  background: #fafafa;
+  &:focus { border-color: #a8a8a8; }
+}
+.send-btn {
+  background: transparent; border: none; padding: 6px; cursor: pointer;
+  &:disabled { opacity: 0.4; }
+}

@@ -1,0 +1,43 @@
+<ion-header>
+  <ion-toolbar class="ig-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button text="" defaultHref="/tabs/chat"></ion-back-button>
+    </ion-buttons>
+    <ion-title class="ig-title-sm">
+      <div class="chat-header-user" *ngIf="otherUser">
+        <img [src]="getAvatarUrl(otherUser?.profile?.avatar)" class="chat-header-avatar" />
+        <span>{{ otherUser?.profile?.username }}</span>
+      </div>
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content #content class="chat-content">
+  <div class="messages-wrap">
+    <div *ngFor="let msg of messages"
+         class="msg-row"
+         [class.msg-mine]="isMe(msg)"
+         [class.msg-theirs]="!isMe(msg)">
+      <img *ngIf="!isMe(msg)"
+           [src]="getAvatarUrl(msg.sender?.profile?.avatar)"
+           class="msg-avatar" />
+      <div class="bubble" [class.bubble-mine]="isMe(msg)">
+        <p>{{ msg.body }}</p>
+        <small>{{ msg.created_at | date:'shortTime' }}</small>
+      </div>
+    </div>
+  </div>
+</ion-content>
+
+<ion-footer class="chat-footer">
+  <div class="input-bar">
+    <div class="input-wrap">
+      <input class="msg-input" placeholder="Mensaje..."
+             [(ngModel)]="newMessage"
+             (keyup.enter)="send()" />
+    </div>
+    <button class="send-btn" (click)="send()" [disabled]="!newMessage.trim()">
+      <ion-icon name="send" style="color:#0095f6;font-size:22px"></ion-icon>
+    </button>
+  </div>
+</ion-footer>

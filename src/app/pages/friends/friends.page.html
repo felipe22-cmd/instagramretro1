@@ -1,0 +1,87 @@
+<ion-header>
+  <ion-toolbar class="friends-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button text="" defaultHref="/tabs/feed"></ion-back-button>
+    </ion-buttons>
+    <ion-title class="friends-title">Seguidores</ion-title>
+  </ion-toolbar>
+
+  <ion-toolbar class="search-toolbar">
+    <ion-searchbar
+      placeholder="Buscar seguidor..."
+      [debounce]="250"
+      (ionInput)="filterFriends($event)"
+      class="custom-searchbar">
+    </ion-searchbar>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="friends-content">
+
+  <!-- Skeleton mientras carga -->
+  <div *ngIf="loading" class="skeleton-list">
+    <div class="skeleton-item" *ngFor="let i of [1,2,3,4,5,6]">
+      <ion-skeleton-text [animated]="true" class="skeleton-avatar"></ion-skeleton-text>
+      <div class="skeleton-text-wrap">
+        <ion-skeleton-text [animated]="true" class="skeleton-name"></ion-skeleton-text>
+        <ion-skeleton-text [animated]="true" class="skeleton-sub"></ion-skeleton-text>
+      </div>
+      <ion-skeleton-text [animated]="true" class="skeleton-btn"></ion-skeleton-text>
+    </div>
+  </div>
+
+  <!-- Estado vacío -->
+  <div *ngIf="!loading && filteredFriends.length === 0" class="empty-state">
+    <div class="empty-icon-wrap">
+      <ion-icon name="person-outline"></ion-icon>
+    </div>
+    <h3>Sin seguidores</h3>
+    <p *ngIf="searchTerm">No hay resultados para "{{ searchTerm }}"</p>
+    <p *ngIf="!searchTerm">Aún no tienes seguidores. ¡Conecta con personas!</p>
+  </div>
+
+  <!-- Lista de seguidores -->
+  <ion-list *ngIf="!loading && filteredFriends.length > 0" class="friends-list" lines="none">
+
+    <div class="friend-item"
+         *ngFor="let friend of filteredFriends; trackBy: trackById"
+         (click)="goToProfile(friend.id)">
+
+      <!-- Avatar con ring de gradiente -->
+      <div class="avatar-wrap">
+        <div class="avatar-ring">
+          <img
+            [src]="getAvatarUrl(friend.profile?.avatar)"
+            class="friend-avatar"
+            (error)="$any($event.target).src='assets/default-avatar.png'" />
+        </div>
+        <div class="online-dot"></div>
+      </div>
+
+      <!-- Info del usuario -->
+      <div class="friend-info">
+        <div class="friend-top-row">
+          <span class="friend-username">{{ friend.profile?.username }}</span>
+          <span class="post-badge">
+            {{ getPostCount(friend) }}
+            <span class="post-label"> post{{ getPostCount(friend) !== 1 ? 's' : '' }}</span>
+          </span>
+        </div>
+        <span class="friend-realname">{{ friend.name }}</span>
+      </div>
+
+      <!-- Botón chat -->
+      <button class="chat-btn" (click)="goToChat(friend.id, $event)" aria-label="Enviar mensaje">
+        <ion-icon name="chatbubble-ellipses-outline"></ion-icon>
+      </button>
+
+    </div>
+
+  </ion-list>
+
+  <!-- Contador total -->
+  <div class="total-count" *ngIf="!loading && filteredFriends.length > 0">
+    {{ filteredFriends.length }} seguidor{{ filteredFriends.length !== 1 ? 'es' : '' }}
+  </div>
+
+</ion-content>

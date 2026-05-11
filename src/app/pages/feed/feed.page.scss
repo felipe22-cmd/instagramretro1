@@ -1,0 +1,77 @@
+ion-header { --background: #fff; }
+.ig-toolbar { --background: #fff; --border-color: #dbdbdb; }
+.ig-title {
+  font-family: 'Billabong', cursive, sans-serif;
+  font-size: 26px; font-weight: 400; color: #262626;
+  display: flex; align-items: center;
+}
+.feed-content { --background: #fafafa; }
+
+.stories-bar {
+  display: flex; overflow-x: auto; padding: 12px 8px;
+  background: #fff; border-bottom: 1px solid #dbdbdb;
+  gap: 12px;
+  &::-webkit-scrollbar { display: none; }
+}
+.story-item {
+  display: flex; flex-direction: column; align-items: center;
+  min-width: 66px; cursor: pointer;
+  small { font-size: 11px; color: #262626; margin-top: 4px; text-align: center; }
+}
+.story-ring {
+  width: 62px; height: 62px; border-radius: 50%;
+  background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+  padding: 2px; display: flex; align-items: center; justify-content: center;
+}
+.story-avatar {
+  width: 56px; height: 56px; border-radius: 50%;
+  border: 2px solid #fff; object-fit: cover;
+}
+.divider-line { height: 1px; background: #dbdbdb; }
+
+.post-card {
+  background: #fff; margin-bottom: 8px;
+  border-bottom: 1px solid #dbdbdb;
+}
+.post-header {
+  display: flex; align-items: center; padding: 10px 12px;
+  cursor: pointer;
+}
+.post-avatar {
+  width: 32px; height: 32px; border-radius: 50%;
+  object-fit: cover; margin-right: 10px;
+  border: 1px solid #dbdbdb;
+}
+.post-user-info {
+  flex: 1;
+  strong { font-size: 14px; color: #262626; }
+}
+.post-more { font-size: 20px; color: #262626; }
+.post-image {
+  width: 100%; aspect-ratio: 1/1; object-fit: cover; display: block;
+}
+.post-actions {
+  display: flex; justify-content: space-between;
+  padding: 4px 12px;
+}
+.actions-left { display: flex; gap: 4px; }
+.action-btn {
+  background: transparent; border: none;
+  padding: 8px 6px; cursor: pointer;
+  ion-icon { font-size: 26px; }
+}
+.post-likes {
+  padding: 0 12px 4px;
+  strong { font-size: 14px; color: #262626; }
+}
+.post-caption {
+  padding: 0 12px 4px; font-size: 14px; color: #262626;
+  strong { margin-right: 4px; }
+}
+.post-comments-preview {
+  padding: 0 12px 4px; font-size: 14px; color: #8e8e8e; cursor: pointer;
+}
+.post-time {
+  padding: 0 12px 12px; font-size: 10px; color: #8e8e8e;
+  text-transform: uppercase; letter-spacing: 0.3px;
+}
