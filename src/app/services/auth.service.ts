@@ -4,9 +4,6 @@ import { BehaviorSubject } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
-  getUser() {
-    throw new Error('Method not implemented.');
-  }
   private tokenKey = 'auth_token';
   private userKey  = 'auth_user';
 
@@ -32,6 +29,11 @@ export class AuthService {
   async getToken(): Promise<string | null> {
     const { value } = await Preferences.get({ key: this.tokenKey });
     return value;
+  }
+
+  async getUser(): Promise<any | null> {
+    const { value } = await Preferences.get({ key: this.userKey });
+    return value ? JSON.parse(value) : null;
   }
 
   async logout() {

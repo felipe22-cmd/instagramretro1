@@ -1,13 +1,56 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>search</ion-title>
-  </ion-toolbar>
-</ion-header>
+<ion-content class="explore-content">
+  <section class="explore-shell">
+    <label class="search-box">
+      <span>Search</span>
+      <input
+        type="search"
+        placeholder="Search people..."
+        [(ngModel)]="searchTerm"
+        (input)="filterUsers()"
+      />
+    </label>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">search</ion-title>
-    </ion-toolbar>
-  </ion-header>
+    <h2>Suggested for you</h2>
+
+    <div class="loading-state" *ngIf="loading">
+      <ion-spinner name="crescent"></ion-spinner>
+    </div>
+
+    <div class="people-list" *ngIf="!loading">
+      <article class="person-card" *ngFor="let user of users" (click)="openProfile(user.id)">
+        <img
+          [src]="getAvatarUrl(user.profile?.avatar)"
+          (error)="$any($event.target).src = defaultAvatar"
+          alt=""
+        />
+        <div class="person-info">
+          <strong>{{ user.name }}</strong>
+          <span>@{{ user.profile?.username }}</span>
+          <p>{{ user.profile?.bio || 'Photography and everyday moments' }}</p>
+        </div>
+        <button class="follow-btn" type="button" (click)="follow(user, $event)" [class.following]="user.is_following || user.follow_pending">
+          <ion-icon name="person-add-outline" *ngIf="!user.is_following && !user.follow_pending"></ion-icon>
+          <span>{{ user.is_following ? 'Following' : (user.follow_pending ? 'Pending' : 'Follow') }}</span>
+        </button>
+      </article>
+    </div>
+
+    <h2 class="following-title">Following</h2>
+
+    <div class="people-list">
+      <article class="person-card" *ngFor="let user of following" (click)="openProfile(user.id)">
+        <img
+          [src]="getAvatarUrl(user.profile?.avatar)"
+          (error)="$any($event.target).src = defaultAvatar"
+          alt=""
+        />
+        <div class="person-info">
+          <strong>{{ user.name }}</strong>
+          <span>@{{ user.profile?.username }}</span>
+          <p>{{ user.profile?.bio || 'Sharing new posts' }}</p>
+        </div>
+        <button class="following-btn" type="button">Following</button>
+      </article>
+    </div>
+  </section>
 </ion-content>

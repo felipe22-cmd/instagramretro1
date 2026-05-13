@@ -1,38 +1,61 @@
+import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
-import {
-  IonTabs, IonTabBar, IonTabButton, IonIcon, IonLabel
-} from '@ionic/angular/standalone';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { IonIcon, IonRouterOutlet } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
-import { home, person, chatbubbles } from 'ionicons/icons';
+import {
+  addCircleOutline,
+  chatbubbleOutline,
+  heart,
+  homeOutline,
+  logOutOutline,
+  personOutline,
+  searchOutline
+} from 'ionicons/icons';
+import { environment } from '../../environments/environment';
+import { AuthService } from '../services/auth.service';
 
 @Component({
   selector: 'app-tabs',
-  template: `
-    <ion-tabs>
-      <ion-tab-bar slot="bottom">
-        <ion-tab-button tab="feed" href="/tabs/feed">
-          <ion-icon name="home"></ion-icon>
-          <ion-label>Inicio</ion-label>
-        </ion-tab-button>
-        <ion-tab-button tab="chat" href="/tabs/chat">
-          <ion-icon name="chatbubbles"></ion-icon>
-          <ion-label>Chats</ion-label>
-        </ion-tab-button>
-        <ion-tab-button tab="profile" href="/tabs/profile">
-          <ion-icon name="person"></ion-icon>
-          <ion-label>Perfil</ion-label>
-        </ion-tab-button>
-      </ion-tab-bar>
-    </ion-tabs>
-  `,
+  templateUrl: './tabs.page.html',
+  styleUrls: ['./tabs.page.scss'],
   standalone: true,
-  imports: [IonTabs, IonTabBar, IonTabButton, IonIcon, IonLabel],
+  imports: [CommonModule, RouterLink, RouterLinkActive, IonIcon, IonRouterOutlet],
 })
 export class TabsPage {
-  router: any;
-  constructor() {
-    addIcons({ home, person, chatbubbles });
+  currentUser: any = null;
+  readonly defaultAvatar = 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400';
+
+  constructor(
+    private auth: AuthService,
+    private router: Router
+  ) {
+    addIcons({
+      addCircleOutline,
+      chatbubbleOutline,
+      heart,
+      homeOutline,
+      logOutOutline,
+      personOutline,
+      searchOutline
+    });
+
+    this.auth.currentUser$.subscribe(user => {
+      this.currentUser = user;
+    });
   }
-  // En feed.page.ts, agrega este método:
-goToFriends() { this.router.navigate(['/friends']); }
+
+  get displayName(): string {
+    return this.currentUser?.name || this.currentUser?.profile?.username || 'Sarah Johnson';
+  }
+
+  getAvatarUrl(avatar?: string): string {
+    if (!avatar) return this.defaultAvatar;
+    return avatar.startsWith('http') ? avatar : `${environment.storageUrl}/${avatar}`;
+  }
+
+  async logout() {
+    await this.auth.logout();
+    this.router.navigateByUrl('/login', { replaceUrl: true });
+  }
 }

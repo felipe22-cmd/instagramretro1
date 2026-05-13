@@ -1,30 +1,39 @@
-<ion-header>
-  <ion-toolbar class="ig-toolbar">
-    <ion-buttons slot="start">
-      <ion-back-button text=""></ion-back-button>
-    </ion-buttons>
-    <ion-title class="ig-title-sm">Mensajes</ion-title>
-    <ion-buttons slot="end">
-      <ion-button (click)="newChat()">
-        <ion-icon name="create-outline" style="font-size:24px;color:#262626"></ion-icon>
-      </ion-button>
-    </ion-buttons>
-  </ion-toolbar>
-</ion-header>
-
 <ion-content class="chat-list-content">
-  <div class="empty-state" *ngIf="chats.length === 0">
-    <ion-icon name="chatbubbles-outline" style="font-size:64px;color:#dbdbdb"></ion-icon>
-    <p>No tienes mensajes aún</p>
-    <small>Empieza una conversación</small>
-  </div>
+  <section class="messages-shell">
+    <label class="message-search">
+      <ion-icon name="search-outline"></ion-icon>
+      <input
+        type="search"
+        placeholder="Search messages..."
+        [(ngModel)]="searchTerm"
+        (input)="filterChats()"
+      />
+    </label>
 
-  <div class="chat-item" *ngFor="let chat of chats" (click)="openChat(chat)">
-    <img [src]="getAvatarUrl(getOtherUser(chat)?.profile?.avatar)" class="chat-avatar" />
-    <div class="chat-info">
-      <strong>{{ getOtherUser(chat)?.profile?.username }}</strong>
-      <p>{{ chat.body | slice:0:40 }}{{ chat.body?.length > 40 ? '...' : '' }}</p>
+    <div class="empty-state" *ngIf="filteredChats.length === 0">
+      <ion-icon name="chatbubbles-outline"></ion-icon>
+      <p>No tienes mensajes aun</p>
     </div>
-    <small class="chat-time">{{ chat.created_at | date:'shortTime' }}</small>
-  </div>
+
+    <article class="chat-card" *ngFor="let chat of filteredChats" (click)="openChat(chat)">
+      <div class="avatar-wrap">
+        <img
+          [src]="getAvatarUrl(getOtherUser(chat)?.profile?.avatar)"
+          (error)="$any($event.target).src = defaultAvatar"
+          alt=""
+        />
+        <span class="online-dot"></span>
+      </div>
+
+      <div class="chat-info">
+        <strong>{{ getOtherUser(chat)?.name || getOtherUser(chat)?.profile?.username }}</strong>
+        <p>{{ chat.body | slice:0:56 }}{{ chat.body?.length > 56 ? '...' : '' }}</p>
+      </div>
+
+      <div class="chat-meta">
+        <time>{{ chat.created_at | date:'shortTime' }}</time>
+        <span class="unread" *ngIf="!chat.read && chat.receiver_id === myUser?.id">1</span>
+      </div>
+    </article>
+  </section>
 </ion-content>

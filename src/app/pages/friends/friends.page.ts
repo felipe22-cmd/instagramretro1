@@ -82,7 +82,7 @@ export class FriendsPage implements OnInit {
 
   goToChat(userId: number, event: Event) {
     event.stopPropagation();
-    this.router.navigate(['/chat', userId]);
+    this.router.navigate(['/tabs/chat', userId]);
   }
 
   getPostCount(friend: any): number {
@@ -90,9 +90,8 @@ export class FriendsPage implements OnInit {
   }
 
   getAvatarUrl(avatar?: string) {
-    return avatar
-      ? `${environment.storageUrl}/${avatar}`
-      : 'assets/default-avatar.png';
+    if (!avatar) return 'assets/default-avatar.png';
+    return avatar.startsWith('http') ? avatar : `${environment.storageUrl}/${avatar}`;
   }
 
   trackById(_: number, item: any) { return item.id; }

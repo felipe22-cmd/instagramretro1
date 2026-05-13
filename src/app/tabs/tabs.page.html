@@ -1,18 +1,76 @@
-<ion-tabs>
-  <ion-tab-bar slot="bottom">
-    <ion-tab-button tab="tab1" href="/tabs/tab1">
-      <ion-icon aria-hidden="true" name="triangle"></ion-icon>
-      <ion-label>Tab 1</ion-label>
-    </ion-tab-button>
+<div class="lumina-app">
+  <header class="lumina-topbar">
+    <a class="brand" routerLink="/tabs/feed" aria-label="Instagram home">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">Instagram</span>
+    </a>
 
-    <ion-tab-button tab="tab2" href="/tabs/tab2">
-      <ion-icon aria-hidden="true" name="ellipse"></ion-icon>
-      <ion-label>Tab 2</ion-label>
-    </ion-tab-button>
+    <div class="top-user">
+      <img
+        [src]="getAvatarUrl(currentUser?.profile?.avatar)"
+        (error)="$any($event.target).src = defaultAvatar"
+        alt=""
+      />
+      <strong>{{ displayName }}</strong>
+      <button type="button" class="icon-button" title="Cerrar sesion" (click)="logout()">
+        <ion-icon name="log-out-outline"></ion-icon>
+      </button>
+    </div>
+  </header>
 
-    <ion-tab-button tab="tab3" href="/tabs/tab3">
-      <ion-icon aria-hidden="true" name="square"></ion-icon>
-      <ion-label>Tab 3</ion-label>
-    </ion-tab-button>
-  </ion-tab-bar>
-</ion-tabs>
+  <div class="lumina-layout">
+    <aside class="lumina-sidebar" aria-label="Navegacion principal">
+      <a
+        routerLink="/tabs/feed"
+        routerLinkActive="is-active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="nav-link">
+        <ion-icon name="home-outline"></ion-icon>
+        <span>Home</span>
+      </a>
+      <a routerLink="/tabs/explore" routerLinkActive="is-active" class="nav-link">
+        <ion-icon name="search-outline"></ion-icon>
+        <span>Explore</span>
+      </a>
+      <a routerLink="/tabs/create" routerLinkActive="is-active" class="nav-link">
+        <ion-icon name="add-circle-outline"></ion-icon>
+        <span>Create</span>
+      </a>
+      <a routerLink="/tabs/chat" routerLinkActive="is-active" class="nav-link">
+        <ion-icon name="chatbubble-outline"></ion-icon>
+        <span>Messages</span>
+      </a>
+      <a routerLink="/tabs/profile" routerLinkActive="is-active" class="nav-link">
+        <ion-icon name="person-outline"></ion-icon>
+        <span>Profile</span>
+      </a>
+    </aside>
+
+    <main class="lumina-main">
+      <ion-router-outlet></ion-router-outlet>
+    </main>
+  </div>
+
+  <nav class="lumina-mobile-nav" aria-label="Navegacion movil">
+    <a routerLink="/tabs/feed" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }">
+      <ion-icon name="home-outline"></ion-icon>
+      <span>Home</span>
+    </a>
+    <a routerLink="/tabs/explore" routerLinkActive="is-active">
+      <ion-icon name="search-outline"></ion-icon>
+      <span>Explore</span>
+    </a>
+    <a routerLink="/tabs/create" routerLinkActive="is-active">
+      <ion-icon name="add-circle-outline"></ion-icon>
+      <span>Create</span>
+    </a>
+    <a routerLink="/tabs/chat" routerLinkActive="is-active">
+      <ion-icon name="chatbubble-outline"></ion-icon>
+      <span>Messages</span>
+    </a>
+    <a routerLink="/tabs/profile" routerLinkActive="is-active">
+      <ion-icon name="person-outline"></ion-icon>
+      <span>Profile</span>
+    </a>
+  </nav>
+</div>

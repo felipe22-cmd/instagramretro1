@@ -1,0 +1,171 @@
+.explore-content {
+  --background: #f7f8fa;
+}
+
+.explore-shell {
+  width: min(924px, calc(100vw - 64px));
+  margin: 0 auto;
+  padding: 14px 0 80px;
+}
+
+.search-box {
+  display: block;
+  margin-bottom: 32px;
+
+  span {
+    display: block;
+    height: 1px;
+    width: 1px;
+    overflow: hidden;
+    position: absolute;
+  }
+
+  input {
+    width: 100%;
+    height: 58px;
+    border: 1px solid #d2d8e2;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #0f172a;
+    padding: 0 18px;
+    font-size: 20px;
+    outline: none;
+
+    &:focus {
+      border-color: #8b5cf6;
+      box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.12);
+    }
+  }
+}
+
+h2 {
+  margin: 0 0 26px;
+  color: #020617;
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.following-title {
+  margin-top: 48px;
+}
+
+.people-list {
+  display: grid;
+  gap: 16px;
+}
+
+.person-card {
+  min-height: 134px;
+  border: 1px solid #dfe3ea;
+  border-radius: 12px;
+  background: #ffffff;
+  padding: 22px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  cursor: pointer;
+
+  img {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex: 0 0 auto;
+  }
+}
+
+.person-info {
+  flex: 1;
+  min-width: 0;
+
+  strong {
+    display: block;
+    color: #020617;
+    font-size: 23px;
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+
+  span,
+  p {
+    color: #536178;
+    font-size: 18px;
+  }
+
+  p {
+    margin: 4px 0 0;
+  }
+}
+
+.follow-btn,
+.following-btn {
+  min-width: 118px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 12px;
+  font-size: 20px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+
+  ion-icon {
+    font-size: 21px;
+  }
+}
+
+.follow-btn {
+  background: #2f7df6;
+  color: #ffffff;
+
+  &.following {
+    color: #0f172a;
+    background: #e9edf3;
+  }
+}
+
+.following-btn {
+  background: #e9edf3;
+  color: #0f172a;
+}
+
+.loading-state {
+  min-height: 180px;
+  display: grid;
+  place-items: center;
+  color: #64748b;
+}
+
+@media (max-width: 760px) {
+  .explore-shell {
+    width: 100%;
+    padding: 16px 16px 36px;
+  }
+
+  .person-card {
+    align-items: flex-start;
+    padding: 16px;
+  }
+
+  .person-card img {
+    width: 58px;
+    height: 58px;
+  }
+
+  .person-info strong {
+    font-size: 18px;
+  }
+
+  .person-info span,
+  .person-info p {
+    font-size: 14px;
+  }
+
+  .follow-btn,
+  .following-btn {
+    min-width: 92px;
+    font-size: 15px;
+  }
+}

@@ -27,9 +27,24 @@ export const routes: Routes = [
           import('./pages/feed/feed.page').then(m => m.FeedPage),
       },
       {
+        path: 'explore',
+        loadComponent: () =>
+          import('./pages/search/search.page').then(m => m.SearchPage),
+      },
+      {
+        path: 'create',
+        loadComponent: () =>
+          import('./pages/new-post/new-post.page').then(m => m.NewPostPage),
+      },
+      {
         path: 'chat',
         loadComponent: () =>
           import('./pages/chat-list/chat-list.page').then(m => m.ChatListPage),
+      },
+      {
+        path: 'chat/:userId',
+        loadComponent: () =>
+          import('./pages/chat/chat.page').then(m => m.ChatPage),
       },
       {
         path: 'profile',

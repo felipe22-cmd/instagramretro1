@@ -8,7 +8,7 @@ import {
 import { ApiService } from '../../services/api.service';
 import { environment } from '../../../environments/environment';
 import { addIcons } from 'ionicons';
-import { heart, chatbubbleOutline, shareOutline } from 'ionicons/icons';
+import { heart, chatbubbleOutline, personCircleOutline, shareOutline } from 'ionicons/icons';
 
 @Component({
   selector: 'app-post-detail',
@@ -24,7 +24,7 @@ export class PostDetailPage implements OnInit {
   post: any = null;
 
   constructor(private route: ActivatedRoute, private api: ApiService) {
-    addIcons({ heart, chatbubbleOutline, shareOutline });
+    addIcons({ heart, chatbubbleOutline, personCircleOutline, shareOutline });
   }
 
   ngOnInit() {
@@ -42,6 +42,7 @@ export class PostDetailPage implements OnInit {
   }
 
   getImageUrl(image: string) {
-    return `${environment.storageUrl}/${image}`;
+    if (!image) return 'assets/default-avatar.png';
+    return image.startsWith('http') ? image : `${environment.storageUrl}/${image}`;
   }
 }

@@ -1,80 +1,75 @@
-<ion-header class="ion-no-border">
-  <ion-toolbar>
-    <ion-buttons slot="start">
-      <ion-back-button defaultHref="/tabs/feed" text=""></ion-back-button>
-    </ion-buttons>
-    <ion-title class="ion-text-center">
-      {{ profile?.user?.profile?.username || profile?.user?.name || 'Perfil' }}
-    </ion-title>
-    <ion-buttons slot="end">
-      <ion-button>
-        <ion-icon slot="icon-only" name="ellipsis-vertical"></ion-icon>
-      </ion-button>
-    </ion-buttons>
-  </ion-toolbar>
-</ion-header>
-
-<ion-content>
-  <div *ngIf="!profile" class="ion-text-center ion-padding" style="margin-top: 100px;">
+<ion-content class="profile-content">
+  <div *ngIf="!profile" class="loading-state">
     <ion-spinner name="crescent" color="primary"></ion-spinner>
-    <p style="color: #666; font-size: 14px; margin-top: 10px;">Cargando perfil...</p>
+    <p>Cargando perfil...</p>
   </div>
 
-  <div *ngIf="profile">
-    <div class="profile-header-container">
-      <div class="profile-top-row">
-        <div class="avatar-wrapper">
-          <img [src]="getAvatarUrl(profile?.user?.profile?.avatar)" 
-               (error)="$any($event.target).src = 'assets/default-avatar.png'" />
-        </div>
-        
-        <div class="stats-container">
-          <div class="stat-box">
-            <span class="stat-num">{{ profile?.posts?.length || 0 }}</span>
-            <span class="stat-label">Posts</span>
-          </div>
-          <div class="stat-box">
-            <span class="stat-num">{{ friendsCount }}</span>
-            <span class="stat-label">Seguidores</span>
-          </div>
-          <div class="stat-box">
-            <span class="stat-num">{{ friendsCount }}</span>
-            <span class="stat-label">Seguidos</span>
-          </div>
-        </div>
-      </div>
+  <section *ngIf="profile" class="profile-shell">
+    <header class="profile-header">
+      <img
+        [src]="getAvatarUrl(profile?.user?.profile?.avatar)"
+        (error)="$any($event.target).src = defaultAvatar"
+        class="profile-avatar"
+        alt=""
+      />
 
-      <div class="profile-bio-section">
-        <p class="full-name"><strong>{{ profile?.user?.name }}</strong></p>
-        <p class="bio-text">{{ profile?.user?.profile?.bio || 'Estudiante de Ingeniería de Software' }}</p>
-      </div>
+      <div class="profile-summary">
+        <div class="profile-title-row">
+          <h1>{{ username }}</h1>
+          <button class="edit-btn" *ngIf="profile?.user?.id === myUserId">Edit Profile</button>
+          <button class="follow-btn" *ngIf="profile?.user?.id !== myUserId" [class.is-following]="alreadyFriend" (click)="sendFriendRequest()">
+            {{ alreadyFriend ? 'Following' : 'Follow' }}
+          </button>
+          <button class="settings-btn" type="button" aria-label="Settings">
+            <ion-icon name="settings-outline"></ion-icon>
+          </button>
+        </div>
 
-      <div class="profile-actions">
-        <button class="btn-edit" *ngIf="profile?.user?.id === myUserId">
-          Editar perfil
+        <div class="stats-row">
+          <span><strong>{{ profile?.post_count || profile?.posts?.length || 0 }}</strong> posts</span>
+          <span><strong>1234</strong> followers</span>
+          <span><strong>{{ friendsCount || 567 }}</strong> following</span>
+        </div>
+
+        <div class="bio">
+          <strong>{{ profile?.user?.name || 'Sarah Johnson' }}</strong>
+          <p>{{ profile?.user?.profile?.bio || 'Travel enthusiast | Coffee lover' }}</p>
+        </div>
+
+        <button class="message-btn" *ngIf="profile?.user?.id !== myUserId" (click)="sendMessage()">
+          Message
         </button>
-
-        <ng-container *ngIf="profile?.user?.id !== myUserId">
-          <button class="btn-follow" [class.is-following]="alreadyFriend" (click)="sendFriendRequest()">
-            {{ alreadyFriend ? 'Siguiendo' : 'Seguir' }}
-          </button>
-          <button class="btn-message" (click)="sendMessage()">
-            Mensaje
-          </button>
-        </ng-container>
       </div>
-    </div>
+    </header>
+
+    <nav class="profile-tabs" aria-label="Profile sections">
+      <button class="active" type="button">
+        <ion-icon name="grid-outline"></ion-icon>
+        <span>POSTS</span>
+      </button>
+      <button type="button">
+        <ion-icon name="bookmark-outline"></ion-icon>
+        <span>SAVED</span>
+      </button>
+      <button type="button">
+        <ion-icon name="pricetag-outline"></ion-icon>
+        <span>TAGGED</span>
+      </button>
+    </nav>
 
     <div class="instagram-grid" *ngIf="profile?.posts?.length > 0">
-      <div class="grid-photo" *ngFor="let post of profile?.posts" (click)="goToPost(post.id)">
-        <img [src]="getImageUrl(post.image)" 
-             (error)="$any($event.target).src = 'assets/icon/favicon.png'" />
-      </div>
+      <button class="grid-photo" *ngFor="let post of profile?.posts" (click)="goToPost(post.id)" type="button">
+        <img
+          [src]="getImageUrl(post.image)"
+          (error)="$any($event.target).src = 'assets/default-avatar.png'"
+          alt=""
+        />
+      </button>
     </div>
 
-    <div class="ion-text-center ion-padding" *ngIf="profile?.posts?.length === 0" style="margin-top: 40px; color: #8e8e8e;">
-      <ion-icon name="images-outline" style="font-size: 50px;"></ion-icon>
-      <p>No hay publicaciones aún</p>
+    <div class="empty-grid" *ngIf="profile?.posts?.length === 0">
+      <ion-icon name="images-outline"></ion-icon>
+      <p>No hay publicaciones aun</p>
     </div>
-  </div>
+  </section>
 </ion-content>

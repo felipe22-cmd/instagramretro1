@@ -3,8 +3,7 @@ import { ActivatedRoute } from '@angular/router';
 import { CommonModule, DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {
-  IonHeader, IonToolbar, IonTitle, IonContent, IonFooter,
-  IonButtons, IonBackButton, IonIcon
+  IonContent, IonFooter, IonIcon
 } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
 import { send } from 'ionicons/icons';
@@ -21,8 +20,7 @@ import { environment } from '../../../environments/environment';
   standalone: true,
   imports: [
     CommonModule, FormsModule, DatePipe,
-    IonHeader, IonToolbar, IonTitle, IonContent, IonFooter,
-    IonButtons, IonBackButton, IonIcon
+    IonContent, IonFooter, IonIcon
   ],
 })
 export class ChatPage implements OnInit, OnDestroy {
@@ -93,9 +91,8 @@ export class ChatPage implements OnInit, OnDestroy {
   }
 
   getAvatarUrl(avatar?: string) {
-    return avatar
-      ? `${environment.storageUrl}/${avatar}`
-      : 'assets/default-avatar.png';
+    if (!avatar) return 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400';
+    return avatar.startsWith('http') ? avatar : `${environment.storageUrl}/${avatar}`;
   }
 
   ngOnDestroy() {

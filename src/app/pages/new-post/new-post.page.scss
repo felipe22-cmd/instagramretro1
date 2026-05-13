@@ -1,0 +1,169 @@
+.create-content {
+  --background: #f7f8fa;
+}
+
+.create-shell {
+  width: min(890px, calc(100vw - 64px));
+  min-height: 100%;
+  margin: 0 auto;
+  padding: 28px 34px 64px;
+  background: #ffffff;
+  border-left: 1px solid #dfe3ea;
+  border-right: 1px solid #dfe3ea;
+}
+
+.composer-user {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 34px;
+
+  img {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  strong,
+  span {
+    display: block;
+  }
+
+  strong {
+    font-size: 22px;
+    color: #020617;
+    margin-bottom: 4px;
+  }
+
+  span {
+    color: #536178;
+    font-size: 17px;
+  }
+}
+
+.upload-zone {
+  width: 100%;
+  min-height: 316px;
+  border: 2px dashed #cbd5e1;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #25324a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  cursor: pointer;
+  overflow: hidden;
+
+  &.has-preview {
+    border-style: solid;
+    padding: 0;
+  }
+
+  img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    display: block;
+  }
+
+  strong {
+    font-size: 22px;
+  }
+
+  small {
+    font-size: 17px;
+    color: #5c687b;
+    font-weight: 700;
+  }
+}
+
+.upload-icon {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: #eef0f4;
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  ion-icon {
+    font-size: 44px;
+  }
+}
+
+.caption-label {
+  display: block;
+  margin: 36px 0 12px;
+  font-size: 18px;
+  font-weight: 800;
+  color: #172033;
+}
+
+.caption-input {
+  width: 100%;
+  min-height: 158px;
+  resize: vertical;
+  border: 1px solid #cfd6e1;
+  border-radius: 10px;
+  padding: 18px;
+  color: #0f172a;
+  font-size: 22px;
+  outline: none;
+
+  &:focus {
+    border-color: #8b5cf6;
+    box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.12);
+  }
+}
+
+.publish-btn {
+  min-width: 160px;
+  min-height: 48px;
+  border: 0;
+  border-radius: 10px;
+  margin-top: 18px;
+  color: #ffffff;
+  background: #2f7df6;
+  font-size: 18px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  &:disabled {
+    opacity: 0.65;
+    cursor: default;
+  }
+
+  ion-spinner {
+    width: 22px;
+    height: 22px;
+    color: #ffffff;
+  }
+}
+
+.error-msg {
+  color: #dc2626;
+  margin: 12px 0 0;
+}
+
+@media (max-width: 760px) {
+  .create-shell {
+    width: 100%;
+    padding: 18px 16px 34px;
+    border: 0;
+  }
+
+  .upload-zone {
+    min-height: 240px;
+
+    img {
+      height: 300px;
+    }
+  }
+}

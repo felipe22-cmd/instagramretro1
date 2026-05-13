@@ -14,10 +14,10 @@ import { AuthService } from '../../services/auth.service';
   imports: [CommonModule, FormsModule, IonContent],
 })
 export class LoginPage {
-  email    = '';
+  email = '';
   password = '';
-  loading  = false;
-  error    = '';
+  loading = false;
+  error = '';
 
   constructor(
     private api: ApiService,
@@ -26,23 +26,29 @@ export class LoginPage {
   ) {}
 
   login() {
-    if (!this.email || !this.password) {
+    const email = this.email.trim().toLowerCase();
+    const password = this.password.trim();
+
+    if (!email || !password) {
       this.error = 'Completa todos los campos.';
       return;
     }
+
     this.loading = true;
-    this.error   = '';
-    this.api.login({ email: this.email, password: this.password }).subscribe({
+    this.error = '';
+    this.api.login({ email, password }).subscribe({
       next: async (res: any) => {
         await this.auth.saveSession(res.token, res.user);
         this.router.navigateByUrl('/tabs/feed', { replaceUrl: true });
       },
-      error: () => {
+      error: (err) => {
         this.loading = false;
-        this.error   = 'Correo o contraseña incorrectos.';
+        this.error = err?.error?.message || 'Correo o contrase\u00f1a incorrectos.';
       },
     });
   }
 
-  goRegister() { this.router.navigateByUrl('/register'); }
+  goRegister() {
+    this.router.navigateByUrl('/register');
+  }
 }

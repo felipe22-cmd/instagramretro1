@@ -28,15 +28,23 @@ export class RegisterPage {
   ) {}
 
   register() {
-    if (!this.name || !this.username || !this.email || !this.password) {
+    const name = this.name.trim();
+    const username = this.username.trim();
+    const email = this.email.trim().toLowerCase();
+    const password = this.password.trim();
+
+    if (!name || !username || !email || !password) {
       this.error = 'Por favor completa todos los campos.';
       return;
     }
+
     this.loading = true;
-    this.error   = '';
+    this.error = '';
     this.api.register({
-      name: this.name, username: this.username,
-      email: this.email, password: this.password,
+      name,
+      username,
+      email,
+      password,
     }).subscribe({
       next: async (res: any) => {
         await this.auth.saveSession(res.token, res.user);
@@ -49,5 +57,7 @@ export class RegisterPage {
     });
   }
 
-  goLogin() { this.router.navigateByUrl('/login'); }
+  goLogin() {
+    this.router.navigateByUrl('/login');
+  }
 }

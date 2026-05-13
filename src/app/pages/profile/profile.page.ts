@@ -1,40 +1,37 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { CommonModule } from '@angular/common';
 import {
-  IonHeader, IonToolbar, IonTitle, IonContent,
-  IonButtons, IonBackButton, IonIcon, IonSpinner,
-  IonButton // Importación necesaria para corregir error NG8001
+  IonContent,
+  IonIcon,
+  IonSpinner
 } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
-import { 
-  heart, 
-  imagesOutline, 
-  personCircleOutline, 
-  ellipsisVertical 
+import {
+  bookmarkOutline,
+  gridOutline,
+  imagesOutline,
+  pricetagOutline,
+  settingsOutline
 } from 'ionicons/icons';
+import { environment } from '../../../environments/environment';
 import { ApiService } from '../../services/api.service';
 import { AuthService } from '../../services/auth.service';
-import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-profile',
   templateUrl: './profile.page.html',
   styleUrls: ['./profile.page.scss'],
   standalone: true,
-  imports: [
-    CommonModule,
-    IonHeader, IonToolbar, IonTitle, IonContent,
-    IonButtons, IonBackButton, IonIcon, IonSpinner,
-    IonButton // Registro del componente para que Angular lo reconozca
-  ],
+  imports: [CommonModule, IonContent, IonIcon, IonSpinner],
 })
 export class ProfilePage implements OnInit {
   profile: any = null;
   alreadyFriend = false;
   friendsCount = 0;
-  userId!: number;
+  userId: number | null = null;
   myUserId: number | null = null;
+  readonly defaultAvatar = 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400';
 
   constructor(
     private route: ActivatedRoute,
@@ -42,22 +39,26 @@ export class ProfilePage implements OnInit {
     private api: ApiService,
     private auth: AuthService
   ) {
-    // Registramos los iconos para su uso en el HTML
     addIcons({
-      ellipsisVertical,
-      heart,
+      bookmarkOutline,
+      gridOutline,
       imagesOutline,
-      personCircleOutline
+      pricetagOutline,
+      settingsOutline
     });
   }
 
   ngOnInit() {
-    // Suscripción al usuario actual para identificar si es el propio perfil del usuario
+    const idParam = this.route.snapshot.paramMap.get('id');
+
     this.auth.currentUser$.subscribe(user => {
       this.myUserId = user?.id ?? null;
+      if (!idParam && user?.id && this.userId !== user.id) {
+        this.userId = user.id;
+        this.loadProfile();
+      }
     });
 
-    const idParam = this.route.snapshot.paramMap.get('id');
     if (idParam) {
       this.userId = +idParam;
       this.loadProfile();
@@ -65,15 +66,13 @@ export class ProfilePage implements OnInit {
   }
 
   loadProfile() {
-    // Reiniciamos el estado del perfil para mostrar el spinner de carga
+    if (!this.userId) return;
+
     this.profile = null;
 
-    // Obtención de datos del perfil desde la API
     this.api.getProfile(this.userId).subscribe({
       next: (res: any) => {
         this.profile = res;
-        
-        // Normalización de campos: asegura que 'caption' sea legible sin importar el nombre en la DB
         if (this.profile.posts) {
           this.profile.posts = this.profile.posts.map((p: any) => ({
             ...p,
@@ -86,12 +85,10 @@ export class ProfilePage implements OnInit {
       }
     });
 
-    // Carga de la lista de amigos/seguidores
     this.api.getFriends().subscribe({
       next: (friends: any[]) => {
         const friendList = Array.isArray(friends) ? friends : [];
         this.friendsCount = friendList.length;
-        // Verifica si el usuario actual ya sigue a este perfil
         this.alreadyFriend = friendList.some(f => f.id === this.userId);
       },
       error: (err) => console.error('Error cargando amigos:', err)
@@ -99,6 +96,8 @@ export class ProfilePage implements OnInit {
   }
 
   sendFriendRequest() {
+    if (!this.userId) return;
+
     this.api.sendFriendRequest(this.userId).subscribe({
       next: () => {
         this.alreadyFriend = true;
@@ -109,29 +108,25 @@ export class ProfilePage implements OnInit {
   }
 
   sendMessage() {
-    this.router.navigate(['/chat', this.userId]);
+    if (this.userId) this.router.navigate(['/tabs/chat', this.userId]);
   }
 
   goToPost(postId: number) {
-    if (postId) {
-      this.router.navigate(['/post', postId]);
-    }
+    if (postId) this.router.navigate(['/post', postId]);
   }
 
-  /**
-   * Genera la URL para el avatar con fallback a imagen local
-   */
+  get username(): string {
+    return this.profile?.user?.profile?.username || this.profile?.user?.name || 'sarahj';
+  }
+
   getAvatarUrl(avatar?: string) {
-    if (!avatar || avatar === 'undefined') return 'assets/icon/favicon.png'; 
+    if (!avatar || avatar === 'undefined') return this.defaultAvatar;
     if (avatar.startsWith('http')) return avatar;
     return `${environment.storageUrl}/${avatar}`;
   }
 
-  /**
-   * Genera la URL para las imágenes de los posts
-   */
   getImageUrl(image: string) {
-    if (!image || image === 'undefined') return 'assets/icon/favicon.png';
+    if (!image || image === 'undefined') return 'assets/default-avatar.png';
     if (image.startsWith('http')) return image;
     return `${environment.storageUrl}/${image}`;
   }

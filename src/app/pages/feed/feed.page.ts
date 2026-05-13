@@ -1,20 +1,28 @@
+import { CommonModule, DatePipe, SlicePipe } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { CommonModule, DatePipe, SlicePipe } from '@angular/common';
 import {
-  IonHeader, IonToolbar, IonTitle, IonContent, IonButtons,
-  IonButton, IonIcon, IonRefresher, IonRefresherContent,
-  IonInfiniteScroll, IonInfiniteScrollContent,
-  InfiniteScrollCustomEvent, RefresherCustomEvent
+  InfiniteScrollCustomEvent,
+  IonContent,
+  IonIcon,
+  IonInfiniteScroll,
+  IonInfiniteScrollContent,
+  IonRefresher,
+  IonRefresherContent,
+  RefresherCustomEvent
 } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
 import {
-  heartOutline, heart, chatbubbleOutline, paperPlaneOutline,
-  bookmarkOutline, ellipsisHorizontal, peopleOutline // <-- Añadido aquí
+  bookmarkOutline,
+  chatbubbleOutline,
+  ellipsisHorizontal,
+  heart,
+  heartOutline,
+  imagesOutline
 } from 'ionicons/icons';
+import { environment } from '../../../environments/environment';
 import { ApiService } from '../../services/api.service';
 import { AuthService } from '../../services/auth.service';
-import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-feed',
@@ -22,27 +30,36 @@ import { environment } from '../../../environments/environment';
   styleUrls: ['./feed.page.scss'],
   standalone: true,
   imports: [
-    CommonModule, DatePipe, SlicePipe,
-    IonHeader, IonToolbar, IonTitle, IonContent, IonButtons,
-    IonButton, IonIcon, IonRefresher, IonRefresherContent,
-    IonInfiniteScroll, IonInfiniteScrollContent
+    CommonModule,
+    DatePipe,
+    SlicePipe,
+    IonContent,
+    IonIcon,
+    IonRefresher,
+    IonRefresherContent,
+    IonInfiniteScroll,
+    IonInfiniteScrollContent
   ],
 })
 export class FeedPage implements OnInit {
-  posts: any[]   = [];
+  posts: any[] = [];
   friends: any[] = [];
-  currentPage    = 1;
+  currentPage = 1;
   myUserId: number | null = null;
+  readonly defaultAvatar = 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400';
 
   constructor(
     private api: ApiService,
     private auth: AuthService,
     private router: Router
   ) {
-    // Registramos peopleOutline para que el HTML pueda renderizarlo
-    addIcons({ 
-      heartOutline, heart, chatbubbleOutline, paperPlaneOutline,
-      bookmarkOutline, ellipsisHorizontal, peopleOutline // <-- Añadido aquí
+    addIcons({
+      bookmarkOutline,
+      chatbubbleOutline,
+      ellipsisHorizontal,
+      heart,
+      heartOutline,
+      imagesOutline
     });
   }
 
@@ -64,7 +81,9 @@ export class FeedPage implements OnInit {
   }
 
   loadFriends() {
-    this.api.getFriends().subscribe((f: any) => this.friends = f);
+    this.api.getFriends().subscribe((f: any) => {
+      this.friends = Array.isArray(f) ? f : [];
+    });
   }
 
   refresh(event: RefresherCustomEvent) {
@@ -89,9 +108,15 @@ export class FeedPage implements OnInit {
 
   toggleLike(post: any) {
     if (post.liked) {
-      this.api.unlike(post.id).subscribe(() => { post.liked = false; post.likes_count--; });
+      this.api.unlike(post.id).subscribe(() => {
+        post.liked = false;
+        post.likes_count--;
+      });
     } else {
-      this.api.like(post.id).subscribe(() => { post.liked = true; post.likes_count++; });
+      this.api.like(post.id).subscribe(() => {
+        post.liked = true;
+        post.likes_count++;
+      });
     }
   }
 
@@ -100,16 +125,24 @@ export class FeedPage implements OnInit {
   }
 
   getAvatarUrl(avatar?: string) {
-    return avatar ? `${environment.storageUrl}/${avatar}` : 'assets/default-avatar.png';
+    if (!avatar) return this.defaultAvatar;
+    return avatar.startsWith('http') ? avatar : `${environment.storageUrl}/${avatar}`;
   }
 
   getImageUrl(image: string) {
-    return `${environment.storageUrl}/${image}`;
+    if (!image) return 'assets/default-avatar.png';
+    return image.startsWith('http') ? image : `${environment.storageUrl}/${image}`;
   }
 
-  // --- Funciones de Navegación ---
-  goToFriends() { this.router.navigate(['/friends']); } // <-- Función para tu nuevo botón
-  goToProfile(userId: number) { this.router.navigate(['/user', userId]); }
-  goToPost(postId: number)    { this.router.navigate(['/post', postId]); }
-  goToChat()                  { this.router.navigate(['/tabs/chat']); }
+  goToFriends() {
+    this.router.navigate(['/tabs/explore']);
+  }
+
+  goToProfile(userId: number) {
+    this.router.navigate(['/user', userId]);
+  }
+
+  goToPost(postId: number) {
+    this.router.navigate(['/post', postId]);
+  }
 }

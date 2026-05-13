@@ -1,1 +1,257 @@
+.lumina-app {
+  --sidebar-width: 352px;
+  --topbar-height: 90px;
+  min-height: 100vh;
+  background: #f7f8fa;
+  color: #111827;
+  font-family: Inter, Arial, Helvetica, sans-serif;
+}
 
+.lumina-topbar {
+  height: var(--topbar-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 180px;
+  background: #ffffff;
+  border-bottom: 1px solid #dfe3ea;
+}
+
+.brand,
+.top-user,
+.nav-link,
+.lumina-mobile-nav a {
+  display: flex;
+  align-items: center;
+}
+
+.brand {
+  gap: 12px;
+  color: #050505;
+  text-decoration: none;
+}
+
+.brand-mark {
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-shadow: 0 10px 24px rgba(220, 39, 67, 0.2);
+}
+
+.brand-mark::before {
+  content: "";
+  width: 25px;
+  height: 25px;
+  border: 5px solid #ffffff;
+  border-radius: 50%;
+}
+
+.brand-mark::after {
+  content: "";
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 8px;
+  height: 8px;
+  background: #ffffff;
+  border-radius: 50%;
+}
+
+.brand-name {
+  color: #050505;
+  font-family: "Brush Script MT", "Segoe Script", cursive;
+  font-size: 44px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.top-user {
+  gap: 12px;
+  font-size: 20px;
+
+  img {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+}
+
+.icon-button {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #475569;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+
+  ion-icon {
+    font-size: 28px;
+  }
+
+  &:hover {
+    background: #f1f5f9;
+    color: #111827;
+  }
+}
+
+.lumina-layout {
+  display: flex;
+  height: calc(100vh - var(--topbar-height));
+  min-height: 0;
+}
+
+.lumina-sidebar {
+  width: var(--sidebar-width);
+  flex: 0 0 var(--sidebar-width);
+  padding: 32px 18px;
+  background: #ffffff;
+  border-right: 1px solid #dfe3ea;
+}
+
+.nav-link {
+  gap: 18px;
+  min-height: 66px;
+  padding: 0 28px;
+  border-radius: 12px;
+  color: #25324a;
+  text-decoration: none;
+  font-size: 23px;
+  font-weight: 500;
+  margin-bottom: 12px;
+
+  ion-icon {
+    font-size: 30px;
+    color: #334155;
+  }
+
+  &.is-active {
+    background: #faf4ff;
+    color: #8b1cff;
+    font-weight: 700;
+
+    ion-icon {
+      color: #8b1cff;
+    }
+  }
+}
+
+.lumina-main {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: calc(100vh - var(--topbar-height));
+  overflow: hidden;
+  background: #f7f8fa;
+}
+
+.lumina-main ion-router-outlet {
+  display: block;
+  height: 100%;
+}
+
+.lumina-mobile-nav {
+  display: none;
+}
+
+@media (max-width: 1180px) {
+  .lumina-topbar {
+    padding: 0 36px;
+  }
+
+  .lumina-app {
+    --sidebar-width: 280px;
+  }
+}
+
+@media (max-width: 760px) {
+  .lumina-app {
+    --topbar-height: 72px;
+  }
+
+  .lumina-topbar {
+    padding: 0 16px;
+  }
+
+  .brand {
+    gap: 10px;
+  }
+
+  .brand-mark {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+  }
+
+  .brand-mark::before {
+    width: 19px;
+    height: 19px;
+    border-width: 4px;
+  }
+
+  .brand-mark::after {
+    top: 10px;
+    right: 10px;
+    width: 6px;
+    height: 6px;
+  }
+
+  .brand-name {
+    font-size: 34px;
+  }
+
+  .top-user {
+    strong {
+      display: none;
+    }
+  }
+
+  .lumina-sidebar {
+    display: none;
+  }
+
+  .lumina-layout,
+  .lumina-main {
+    height: calc(100vh - var(--topbar-height) - 70px);
+  }
+
+  .lumina-mobile-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 100;
+    height: 70px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    background: #ffffff;
+    border-top: 1px solid #dfe3ea;
+  }
+
+  .lumina-mobile-nav a {
+    justify-content: center;
+    flex-direction: column;
+    gap: 4px;
+    color: #334155;
+    font-size: 11px;
+    text-decoration: none;
+
+    ion-icon {
+      font-size: 24px;
+    }
+
+    &.is-active {
+      color: #8b1cff;
+      font-weight: 700;
+    }
+  }
+}

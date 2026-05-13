@@ -1,13 +1,47 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>new-post</ion-title>
-  </ion-toolbar>
-</ion-header>
+<ion-content class="create-content">
+  <section class="create-shell">
+    <header class="composer-user">
+      <img
+        [src]="getAvatarUrl(currentUser?.profile?.avatar)"
+        (error)="$any($event.target).src = defaultAvatar"
+        alt=""
+      />
+      <div>
+        <strong>{{ currentUser?.name || 'Sarah Johnson' }}</strong>
+        <span>@{{ currentUser?.profile?.username || 'sarahj' }}</span>
+      </div>
+    </header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">new-post</ion-title>
-    </ion-toolbar>
-  </ion-header>
+    <input
+      #fileInput
+      type="file"
+      accept="image/png,image/jpeg,image/gif"
+      hidden
+      (change)="onFileSelected($event)"
+    />
+
+    <button class="upload-zone" type="button" (click)="chooseFile(fileInput)" [class.has-preview]="previewUrl">
+      <img *ngIf="previewUrl" [src]="previewUrl" alt="" />
+      <ng-container *ngIf="!previewUrl">
+        <span class="upload-icon"><ion-icon name="image-outline"></ion-icon></span>
+        <strong>Click to upload a photo</strong>
+        <small>JPG, PNG or GIF up to 10MB</small>
+      </ng-container>
+    </button>
+
+    <label class="caption-label" for="caption">Caption</label>
+    <textarea
+      id="caption"
+      class="caption-input"
+      placeholder="Write a caption..."
+      [(ngModel)]="caption">
+    </textarea>
+
+    <p class="error-msg" *ngIf="error">{{ error }}</p>
+
+    <button class="publish-btn" type="button" (click)="publish()" [disabled]="loading">
+      <ion-spinner *ngIf="loading" name="crescent"></ion-spinner>
+      <span *ngIf="!loading">Publish</span>
+    </button>
+  </section>
 </ion-content>

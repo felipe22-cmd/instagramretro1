@@ -56,6 +56,10 @@ export class ApiService {
 
   getProfile(userId: number)    { return this.get$(`${this.base}/profile/${userId}`); }
   updateProfile(fd: FormData)   { return this.post$(`${this.base}/profile/update`, fd, true); }
+  getUsers(search = '') {
+    const query = search ? `?search=${encodeURIComponent(search)}` : '';
+    return this.get$(`${this.base}/users${query}`);
+  }
 
   getFriends()                              { return this.get$(`${this.base}/friends`); }
   getPendingRequests()                      { return this.get$(`${this.base}/friendships/pending`); }
